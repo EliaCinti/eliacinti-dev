@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Geist Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-expo: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+:root {
+  --bg: #f6f6f7;
+  --surface: #fcfcfd;
+  --surface-subtle: #ededf0;
+  --surface-hover: #f2efee;
+  --ink: #111114;
+  --ink-secondary: #52525c;
+  --ink-muted: #71717d;
+  --border: #e2e2e7;
+  --border-strong: #c8c8d1;
+
+  /* Locked signature accent: Signal Coral / Vermilion */
+  --accent: #c93d1e;
+  --accent-bright: #e04e2c;
+  --accent-ink: #b83518;
+  --accent-on: #fcfcfd;
+  --accent-soft: rgba(201, 61, 30, 0.1);
+  --accent-border: rgba(201, 61, 30, 0.32);
+  --spotlight: rgba(224, 78, 44, 0.11);
+  --aura: rgba(224, 78, 44, 0.13);
+  --shadow-elevated: 0 2px 4px rgba(17, 17, 20, 0.04), 0 18px 40px -18px rgba(17, 17, 20, 0.14);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #09090b;
+  --surface: #111115;
+  --surface-subtle: #18181f;
+  --surface-hover: #171416;
+  --ink: #f4f4f6;
+  --ink-secondary: #a4a4b2;
+  --ink-muted: #787886;
+  --border: #21212a;
+  --border-strong: #343442;
+
+  /* Locked signature accent: luminous coral on obsidian */
+  --accent: #d94826;
+  --accent-bright: #ff6e4a;
+  --accent-ink: #ff7e5e;
+  --accent-on: #fcfcfd;
+  --accent-soft: rgba(255, 110, 74, 0.14);
+  --accent-border: rgba(255, 110, 74, 0.36);
+  --spotlight: rgba(255, 110, 74, 0.14);
+  --aura: rgba(255, 110, 74, 0.16);
+  --shadow-elevated: 0 2px 6px rgba(0, 0, 0, 0.4), 0 22px 48px -18px rgba(0, 0, 0, 0.78);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: clip;
+    transition: background-color 220ms var(--ease-out-expo), color 220ms var(--ease-out-expo);
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-on);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-bright);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+.tactile-press {
+  transition: transform 150ms var(--ease-out-expo), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.tactile-press:active {
+  transform: scale(0.97);
+}
+
+/* Dennis Snellenberg directional color sweep on primary magnetic pills */
+.pill-sweep {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.pill-sweep-fill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-color: var(--accent);
+  transform: translateY(105%) scale(1.1);
+  border-radius: 50%;
+  transition: transform 380ms var(--ease-out-expo), border-radius 380ms var(--ease-out-expo);
+}
+
+.nav-link {
+  position: relative;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--accent-bright);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 240ms var(--ease-out-expo);
+}
+
+.bento-tile {
+  transition: border-color 220ms ease, box-shadow 280ms var(--ease-out-expo);
+}
+
+.arrow-shift {
+  transition: transform 220ms var(--ease-out-expo);
+}
+
+.row-title-glide {
+  transition: transform 260ms var(--ease-out-expo), color 180ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pill-sweep:hover .pill-sweep-fill {
+    transform: translateY(0%) scale(1);
+    border-radius: 0%;
+  }
+
+  .pill-sweep:hover {
+    color: var(--accent-on);
+  }
+
+  .nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: left center;
+  }
+
+  .bento-tile:hover {
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .bento-tile:hover .arrow-shift,
+  .index-row:hover .arrow-shift {
+    transform: translate(3px, -3px);
+  }
+
+  .index-row:hover .row-title-glide {
+    transform: translateX(10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tactile-press,
+  .pill-sweep-fill,
+  .bento-tile,
+  .arrow-shift,
+  .row-title-glide,
+  .nav-link::after {
+    transition: none;
+  }
+
+  .bento-tile:hover .arrow-shift,
+  .index-row:hover .arrow-shift,
+  .index-row:hover .row-title-glide,
+  .tactile-press:active {
+    transform: none;
+  }
+}
