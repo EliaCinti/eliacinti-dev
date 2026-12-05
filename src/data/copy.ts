@@ -239,3 +239,4 @@ export const COPY: Record<Language, SiteCopy> = {
 
 export const CONTACT_EMAIL = 'cintielia21@gmail.com';
 export const GITHUB_URL = 'https://github.com/eliacinti';
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/elia-cinti-730191254/';

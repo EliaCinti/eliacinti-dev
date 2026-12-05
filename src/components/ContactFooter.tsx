@@ -6,9 +6,10 @@ import {
   Copy,
   EnvelopeSimple,
   GithubLogo,
+  LinkedinLogo,
 } from '@phosphor-icons/react';
 import { useApp } from '../contexts/AppContext';
-import { CONTACT_EMAIL, GITHUB_URL } from '../data/copy';
+import { CONTACT_EMAIL, GITHUB_URL, LINKEDIN_URL } from '../data/copy';
 import { Magnetic } from './Magnetic';
 
 export function ContactFooter() {
@@ -116,7 +117,7 @@ export function ContactFooter() {
             © {new Date().getFullYear()} {copy.footer.rights}
           </p>
 
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-6">
             <a
               href={GITHUB_URL}
               target="_blank"
@@ -125,6 +126,17 @@ export function ContactFooter() {
             >
               <GithubLogo size={16} weight="regular" aria-hidden="true" />
               <span>GitHub</span>
+              <ArrowUpRight size={14} weight="regular" aria-hidden="true" />
+            </a>
+
+            <a
+              href={LINKEDIN_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--ink)]"
+            >
+              <LinkedinLogo size={16} weight="regular" aria-hidden="true" />
+              <span>LinkedIn</span>
               <ArrowUpRight size={14} weight="regular" aria-hidden="true" />
             </a>
 
