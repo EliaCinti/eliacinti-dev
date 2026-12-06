@@ -71,16 +71,16 @@ export const PROJECTS: Project[] = [
       en: 'Semantic Memory',
     },
     tagline: {
-      it: 'Memoria persistente locale per assistenti AI',
-      en: 'Local persistent memory for AI assistants',
+      it: 'Memoria persistente locale e Desk per assistenti AI',
+      en: 'Local persistent memory and Desk for AI assistants',
     },
     summary: {
-      it: 'Server MCP locale con ricerca semantica che collega il contesto, salva le decisioni e ritrova ciò che serve nel tempo.',
-      en: 'Local MCP server with semantic search that links context, stores decisions, and surfaces relevant knowledge over time.',
+      it: 'Server MCP locale (v0.17.1) con memoria semantica, grafo associativo e Desk già integrato per mantenere contesto, decisioni e stato dei task tra sessioni.',
+      en: 'Local MCP server (v0.17.1) with semantic memory, associative graph, and built-in Desk to preserve context, decisions, and active task state across sessions.',
     },
     details: {
-      it: 'Archivio locale leggibile in Markdown, indicizzato con SQLite ed embedding locali, senza dipendenze cloud.',
-      en: 'Human-readable local Markdown store backed by SQLite and local embeddings, with zero external cloud lock-in.',
+      it: 'Archivio locale in Markdown indicizzato con SQLite ed embedding locali: combina memoria a lungo termine e Desk per riprendere i lavori in corso oltre la singola context window, senza dipendenze cloud.',
+      en: 'Human-readable local Markdown store backed by SQLite and local embeddings: pairs long-term memory with Desk so in-flight work resumes cleanly across context windows, with zero cloud lock-in.',
     },
     stack: ['Python', 'MCP', 'SQLite'],
     year: '2026',
